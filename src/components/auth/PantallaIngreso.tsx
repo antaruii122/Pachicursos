@@ -1,3 +1,4 @@
+import { entrarComoAdmin } from "@/app/auth/admin-rapido";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { CampusLogo } from "@/components/campus/ui";
 import { Suspense } from "react";
@@ -19,6 +20,18 @@ export function PantallaIngreso() {
             nunca recorta la parte de arriba en pantallas bajas. */}
         <div className="entrada my-auto flex w-full max-w-[400px] flex-col items-center">
           <CampusLogo apilado />
+
+          {/* TEMPORAL: solo aparece con ADMIN_QUICK_LOGIN=true (ver auth/admin-rapido.ts) */}
+          {process.env.ADMIN_QUICK_LOGIN === "true" && (
+            <form action={entrarComoAdmin} className="mt-7 w-full">
+              <button
+                type="submit"
+                className="w-full rounded-full border border-[var(--vino)] px-6 py-3 font-[family-name:var(--font-ui)] text-[.9rem] font-medium text-[var(--vino)] transition-colors hover:bg-[var(--rosa)]"
+              >
+                Entrar como admin (temporal)
+              </button>
+            </form>
+          )}
 
           <Suspense fallback={null}>
             <LoginForm />
