@@ -112,7 +112,6 @@ export async function setCourseEstado(
       if (e2) throw e2;
       const faltan: string[] = [];
       if (!curso?.titulo?.trim()) faltan.push("el título");
-      if (!curso?.precio || curso.precio <= 0) faltan.push("el precio");
       if (!clases || clases.length === 0) faltan.push("al menos 1 clase");
       const sinVideo = (clases ?? []).filter((c) => c.estado_procesamiento !== "listo").length;
       if (sinVideo > 0) faltan.push(`video listo en ${sinVideo} clase(s)`);

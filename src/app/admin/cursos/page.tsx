@@ -63,7 +63,6 @@ export default async function AdminCursosPage() {
           {cursos.map((c) => {
             // Mismos requisitos que valida setCourseEstado al publicar.
             const faltan: string[] = [];
-            if (!c.precio || c.precio <= 0) faltan.push("el precio");
             if (!clasesPorCurso.get(c.id)) faltan.push("al menos 1 clase");
             const sinVideo = sinVideoPorCurso.get(c.id) ?? 0;
             if (sinVideo > 0) faltan.push(`video en ${sinVideo} clase(s)`);

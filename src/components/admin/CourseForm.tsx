@@ -202,14 +202,14 @@ export function CourseForm({
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label htmlFor="f-precio" className={label}>Precio (CLP) *</label>
+                <label htmlFor="f-precio" className={label}>Precio (CLP) — opcional</label>
                 <input
                   id="f-precio"
                   type="number"
                   className={input}
                   value={precio}
                   onChange={(e) => setPrecio(e.target.value)}
-                  required
+                  placeholder="0 = acceso manual, sin costo"
                   min={0}
                 />
               </div>
@@ -466,7 +466,7 @@ export function CourseForm({
                   disabled={completitud.bloqueantes.length > 0}
                   onClick={() => handleEstado("publicado")}
                   className="rounded-full bg-[var(--vino)] px-4 py-2 text-sm text-white disabled:opacity-40"
-                  title={completitud.bloqueantes.length > 0 ? "Resolvé lo bloqueante primero" : ""}
+                  title={completitud.bloqueantes.length > 0 ? "Resuelve primero lo que falta en la lista de Completitud" : ""}
                 >
                   Publicar
                 </button>

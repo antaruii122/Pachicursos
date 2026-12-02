@@ -128,7 +128,6 @@ export function calcularCompletitud(
   const advertencias: string[] = [];
 
   if (!course.titulo?.trim()) bloqueantes.push("Falta el título");
-  if (!course.precio || course.precio <= 0) bloqueantes.push("Falta el precio");
   if (clases.length === 0) bloqueantes.push("Necesita al menos 1 clase");
   const noListas = clases.filter((c) => c.estado_procesamiento !== "listo");
   if (clases.length > 0 && noListas.length > 0) {

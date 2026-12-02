@@ -206,7 +206,7 @@ export function ClaseManager({
                       <>
                         <p className="flex-1 font-[family-name:var(--font-ui)] text-[.9rem] font-semibold text-[var(--vino)]">
                           Módulo {iModulo + 1} · {m.titulo}
-                          <span className="ml-2 font-normal text-[var(--tinta-suave)]">({grupo.clases.length} clases)</span>
+                          <span className="ml-2 font-normal text-[var(--tinta-suave)]">({grupo.clases.length} {grupo.clases.length === 1 ? "clase" : "clases"})</span>
                         </p>
                         <button
                           type="button"
@@ -415,7 +415,7 @@ export function ClaseManager({
             disabled={agregando || !nuevoTitulo.trim()}
             className="rounded-full bg-[var(--vino)] px-5 py-2 font-[family-name:var(--font-ui)] text-[.85rem] text-white disabled:opacity-50"
           >
-            + Agregar
+            {agregando ? "Agregando…" : "+ Agregar"}
           </button>
         </form>
       </div>

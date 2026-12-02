@@ -25,7 +25,7 @@ export function EstadoCursoAcciones({
   const cambiar = async (nuevo: "publicado" | "despublicado") => {
     if (
       nuevo === "despublicado" &&
-      !confirm("¿Despublicar? El curso deja de verse en la web (quien ya lo compró sigue viéndolo).")
+      !confirm("¿Despublicar? Las alumnas dejan de ver este curso en su campus.")
     )
       return;
     setGuardando(true);
@@ -39,14 +39,14 @@ export function EstadoCursoAcciones({
   if (estado === "publicado") {
     return (
       <div className="flex flex-wrap items-center gap-3 font-[family-name:var(--font-ui)] text-[.78rem]">
-        <span className="text-[var(--ok)]">● Visible en la web</span>
+        <span className="text-[var(--ok)]">● Publicado: lo ven las alumnas con acceso</span>
         <a
           href={`/cursos/${slug}`}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[var(--vino)] underline underline-offset-4"
         >
-          Ver en la web ↗
+          Abrir ↗
         </a>
         <button
           type="button"
@@ -67,7 +67,7 @@ export function EstadoCursoAcciones({
 
   return (
     <div className="flex flex-wrap items-center gap-3 font-[family-name:var(--font-ui)] text-[.78rem]">
-      <span className="text-[var(--tinta-suave)]">○ No se ve en la web (borrador)</span>
+      <span className="text-[var(--tinta-suave)]">○ {estado === "despublicado" ? "Despublicado" : "Borrador"}: las alumnas no lo ven</span>
       {faltan.length === 0 ? (
         <button
           type="button"
