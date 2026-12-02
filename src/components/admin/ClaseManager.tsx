@@ -240,7 +240,7 @@ export function ClaseManager({
                 key={c.id}
                 className={`rounded-lg border ${c.is_free_intro ? "border-[var(--carmin)]" : "border-[var(--linea)]"}`}
               >
-                <div className="flex items-center gap-3 p-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3">
                   <div className="flex flex-col gap-0.5">
                     <button
                       type="button"
@@ -262,8 +262,8 @@ export function ClaseManager({
                     </button>
                   </div>
 
-                  <div className="flex-1">
-                    <p className="font-[family-name:var(--font-ui)] text-[.9rem]">
+                  <div className="min-w-[180px] flex-1">
+                    <p className="font-[family-name:var(--font-ui)] text-[.92rem] font-medium">
                       {c.orden}. {c.titulo}
                     </p>
                     {c.duracion && (
@@ -288,21 +288,21 @@ export function ClaseManager({
                   )}
 
                   {c.is_free_intro ? (
-                    <span className="rounded-full bg-[var(--rosa)] px-3 py-1 font-[family-name:var(--font-ui)] text-[.72rem] uppercase text-[var(--carmin)]">
+                    <span className="rounded-md bg-[var(--rosa)] px-2 py-1 font-[family-name:var(--font-ui)] text-[.68rem] font-semibold uppercase tracking-wide text-[var(--carmin)]">
                       Gratis
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => handleGratis(c.id)}
-                      className="text-[.78rem] text-[var(--tinta-suave)] underline"
+                      className="whitespace-nowrap text-[.78rem] text-[var(--tinta-suave)] underline"
                     >
                       Marcar gratis
                     </button>
                   )}
 
                   <span
-                    className={`rounded-full px-3 py-1 font-[family-name:var(--font-ui)] text-[.72rem] uppercase ${ESTADO_COLOR[c.estado_procesamiento]}`}
+                    className={`rounded-md px-2 py-1 font-[family-name:var(--font-ui)] text-[.68rem] font-semibold uppercase tracking-wide ${ESTADO_COLOR[c.estado_procesamiento]}`}
                   >
                     {ESTADO_LABEL[c.estado_procesamiento]}
                   </span>
@@ -310,8 +310,8 @@ export function ClaseManager({
                   <button
                     type="button"
                     onClick={() => setClaseAbierta(claseAbierta === c.id ? null : c.id)}
-                    className={`rounded-full px-3 py-1 font-[family-name:var(--font-ui)] text-[.78rem] font-medium ${
-                      claseAbierta === c.id ? "bg-[var(--vino)] text-white" : "bg-[var(--rosa)] text-[var(--carmin)]"
+                    className={`whitespace-nowrap rounded-full border px-3.5 py-1.5 font-[family-name:var(--font-ui)] text-[.78rem] font-medium transition-colors ${
+                      claseAbierta === c.id ? "border-[var(--vino)] bg-[var(--vino)] text-white" : "border-[var(--vino)] bg-white text-[var(--vino)] hover:bg-[var(--rosa)]"
                     }`}
                   >
                     Video y material
@@ -325,7 +325,7 @@ export function ClaseManager({
                   <button
                     type="button"
                     onClick={() => handleBorrar(c)}
-                    className="text-[.8rem] text-[var(--dorado-osc)]"
+                    className="rounded-full border border-[var(--linea)] px-3 py-1.5 text-[.78rem] text-[var(--dorado-osc)] transition-colors hover:bg-[var(--crema-2)]"
                   >
                     Borrar
                   </button>

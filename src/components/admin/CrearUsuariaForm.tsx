@@ -52,8 +52,8 @@ export function CrearUsuariaForm({ cursos }: { cursos: { id: string; titulo: str
           </div>
           <div>
             <label htmlFor="cu-pass" className={label}>Contraseña</label>
-            <input id="cu-pass" className={input} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Déjala vacía para generar una" autoComplete="new-password" />
-            <p className="mt-1 text-[.72rem] text-[var(--tinta-suave)]">Mínimo 8 caracteres.</p>
+            <input id="cu-pass" className={input} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Automática si la dejas vacía" autoComplete="new-password" />
+            <p className="mt-1 text-[.72rem] text-[var(--tinta-suave)]">Mínimo 8 caracteres. Si la dejas vacía, se genera una segura.</p>
           </div>
           <div>
             <label htmlFor="cu-rol" className={label}>Tipo de usuario</label>

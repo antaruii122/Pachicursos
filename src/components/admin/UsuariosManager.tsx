@@ -123,106 +123,114 @@ export function UsuariosManager({
         </div>
       )}
 
-      <div className={`${card} overflow-x-auto`}>
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-[var(--linea)] font-[family-name:var(--font-ui)] text-[.75rem] uppercase text-[var(--tinta-suave)]">
-              <th className="px-5 py-3">Nombre</th>
-              <th className="px-5 py-3">Email</th>
-              <th className="px-5 py-3">Rol</th>
-              <th className="px-5 py-3">Cursos</th>
-              <th className="px-5 py-3">Miembro desde</th>
-              <th className="px-5 py-3"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtrados.map((u) => (
-              <tr key={u.id} className="border-b border-[var(--linea)] last:border-0">
-                <td className="px-5 py-3">{u.nombre || "—"}</td>
-                <td className="px-5 py-3 text-[var(--tinta-suave)]">{u.email || "—"}</td>
-                <td className="px-5 py-3">
-                  <span
-                    className={`rounded-full px-3 py-1 text-[.72rem] uppercase ${
-                      u.role === "admin" ? "bg-[var(--vino)] text-white" : "bg-[var(--crema-2)] text-[var(--tinta-suave)]"
-                    }`}
-                  >
-                    {u.role}
-                  </span>
-                </td>
-                <td className="px-5 py-3">
-                  <div className="flex max-w-[360px] flex-wrap items-center gap-1.5">
-                    {u.accesos.map((a) => (
-                      <span
-                        key={a.purchaseId}
-                        className="inline-flex items-center gap-1 rounded-full bg-[var(--rosa)] py-1 pl-3 pr-1 font-[family-name:var(--font-ui)] text-[.72rem] text-[var(--vino)]"
-                      >
-                        {a.titulo}
-                        <button
-                          type="button"
-                          onClick={() => handleQuitar(u, a)}
-                          disabled={cambiando === u.id}
-                          aria-label={`Quitar acceso a ${a.titulo}`}
-                          className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-white"
-                        >
-                          ×
-                        </button>
-                      </span>
-                    ))}
-                    {cursos.some((c) => !u.accesos.some((a) => a.courseId === c.id)) && (
-                      <select
-                        aria-label={`Asignar curso a ${u.nombre || u.email}`}
-                        value=""
-                        disabled={cambiando === u.id}
-                        onChange={(e) => handleAsignar(u, e.target.value)}
-                        className="rounded-full border border-dashed border-[var(--vino)] bg-white px-2.5 py-1 font-[family-name:var(--font-ui)] text-[.72rem] text-[var(--vino)]"
-                      >
-                        <option value="">{cambiando === u.id ? "Guardando..." : "+ Asignar curso"}</option>
-                        {cursos
-                          .filter((c) => !u.accesos.some((a) => a.courseId === c.id))
-                          .map((c) => (
-                            <option key={c.id} value={c.id}>
-                              {c.titulo}
-                              {c.estado !== "publicado" ? " (borrador)" : ""}
-                            </option>
-                          ))}
-                      </select>
-                    )}
+      <ul className={`${card} divide-y divide-[var(--linea)]`}>
+        {filtrados.map((u) => {
+          const ocupado = cambiando === u.id;
+          const esAdmin = u.role === "admin";
+          const esYo = u.id === currentUserId && esAdmin;
+          const disponibles = cursos.filter((c) => !u.accesos.some((a) => a.courseId === c.id));
+          const quien = u.nombre || u.email || "usuario";
+          return (
+            <li
+              key={u.id}
+              className="grid gap-4 px-5 py-5 xl:grid-cols-[minmax(240px,1.1fr)_minmax(0,1.5fr)_auto] xl:items-start xl:gap-8"
+            >
+              {/* Persona */}
+              <div className="flex min-w-0 items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--rosa)] font-[family-name:var(--font-ui)] text-[.9rem] font-semibold text-[var(--vino)]"
+                >
+                  {quien.charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[var(--tinta)]">{u.nombre || "Sin nombre"}</span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 font-[family-name:var(--font-ui)] text-[.68rem] font-semibold uppercase tracking-wide ${
+                        esAdmin ? "bg-[var(--vino)] text-white" : "bg-[var(--crema-2)] text-[var(--tinta-suave)]"
+                      }`}
+                    >
+                      {esAdmin ? "Admin" : "Alumna"}
+                    </span>
                   </div>
-                </td>
-                <td className="px-5 py-3 text-[var(--tinta-suave)]">
-                  {new Date(u.created_at).toLocaleDateString("es-CL")}
-                </td>
-                <td className="px-5 py-3 text-right">
-                  <button
-                    type="button"
-                    disabled={cambiando === u.id}
-                    onClick={() => handleContrasena(u)}
-                    className="mr-4 text-[.8rem] text-[var(--vino)] underline disabled:opacity-40"
+                  <p className="mt-0.5 [overflow-wrap:anywhere] text-[.85rem] text-[var(--tinta-suave)]">{u.email || "—"}</p>
+                  <p className="mt-0.5 font-[family-name:var(--font-ui)] text-[.75rem] text-[var(--tinta-suave)]">
+                    Miembro desde{" "}
+                    {new Date(u.created_at).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" })}
+                  </p>
+                </div>
+              </div>
+
+              {/* Cursos */}
+              <div className="min-w-0">
+                <p className="mb-2 font-[family-name:var(--font-ui)] text-[.68rem] font-semibold uppercase tracking-[.12em] text-[var(--tinta-suave)]">
+                  Cursos con acceso
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  {u.accesos.length === 0 && <span className="text-[.82rem] text-[var(--tinta-suave)]">Ninguno todavía</span>}
+                  {u.accesos.map((a) => (
+                    <span
+                      key={a.purchaseId}
+                      className="inline-flex max-w-full items-center gap-1 rounded-full bg-[var(--rosa)] py-1 pl-3 pr-1 font-[family-name:var(--font-ui)] text-[.75rem] text-[var(--vino)]"
+                    >
+                      <span className="min-w-0 truncate">{a.titulo}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleQuitar(u, a)}
+                        disabled={ocupado}
+                        aria-label={`Quitar acceso a ${a.titulo}`}
+                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full hover:bg-white disabled:opacity-40"
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+                {disponibles.length > 0 && (
+                  <select
+                    aria-label={`Asignar curso a ${quien}`}
+                    value=""
+                    disabled={ocupado}
+                    onChange={(e) => handleAsignar(u, e.target.value)}
+                    className="mt-2 w-full max-w-[260px] truncate rounded-full border border-dashed border-[var(--vino)] bg-white px-3 py-1.5 font-[family-name:var(--font-ui)] text-[.78rem] text-[var(--vino)] disabled:opacity-60"
                   >
-                    Nueva contraseña
-                  </button>
-                  <button
-                    type="button"
-                    disabled={cambiando === u.id || (u.id === currentUserId && u.role === "admin")}
-                    onClick={() => handleCambiarRole(u)}
-                    title={u.id === currentUserId && u.role === "admin" ? "No puedes quitarte tu propio rol de admin" : ""}
-                    className="text-[.8rem] text-[var(--carmin)] underline disabled:cursor-not-allowed disabled:text-[var(--tinta-suave)] disabled:no-underline"
-                  >
-                    {cambiando === u.id
-                      ? "Guardando..."
-                      : u.role === "admin"
-                        ? "Quitar admin"
-                        : "Hacer admin"}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {filtrados.length === 0 && (
-          <p className="p-5 text-sm text-[var(--tinta-suave)]">Sin resultados.</p>
-        )}
-      </div>
+                    <option value="">{ocupado ? "Guardando..." : "+ Asignar curso"}</option>
+                    {disponibles.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.titulo}
+                        {c.estado !== "publicado" ? " (borrador)" : ""}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+
+              {/* Acciones */}
+              <div className="flex flex-wrap gap-2 xl:w-[150px] xl:flex-col">
+                <button
+                  type="button"
+                  disabled={ocupado}
+                  onClick={() => handleContrasena(u)}
+                  className="whitespace-nowrap rounded-full border border-[var(--linea)] px-3.5 py-1.5 font-[family-name:var(--font-ui)] text-[.78rem] font-medium text-[var(--vino)] transition-colors hover:bg-[var(--rosa)] disabled:opacity-40"
+                >
+                  Nueva contraseña
+                </button>
+                <button
+                  type="button"
+                  disabled={ocupado || esYo}
+                  onClick={() => handleCambiarRole(u)}
+                  title={esYo ? "No puedes quitarte tu propio rol de admin" : ""}
+                  className="whitespace-nowrap rounded-full border border-[var(--linea)] px-3.5 py-1.5 font-[family-name:var(--font-ui)] text-[.78rem] font-medium text-[var(--tinta)] transition-colors hover:bg-[var(--crema-2)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {ocupado ? "Guardando..." : esAdmin ? "Quitar admin" : "Hacer admin"}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+        {filtrados.length === 0 && <li className="p-5 text-sm text-[var(--tinta-suave)]">Sin resultados.</li>}
+      </ul>
     </div>
   );
 }

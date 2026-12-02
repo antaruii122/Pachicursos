@@ -53,11 +53,11 @@ export default async function VentasPage() {
               {ventas.map((v) => (
                 <tr key={v.id} className="border-b border-[var(--linea)] last:border-0">
                   <td className="px-5 py-3">{v.profiles?.nombre || v.profiles?.email || "—"}</td>
-                  <td className="px-5 py-3">{v.courses?.titulo ?? "—"}</td>
-                  <td className="px-5 py-3">{formatCLP(v.monto)}</td>
+                  <td className="min-w-[200px] px-5 py-3">{v.courses?.titulo ?? "—"}</td>
+                  <td className="whitespace-nowrap px-5 py-3">{formatCLP(v.monto)}</td>
                   <td className="px-5 py-3 capitalize">{v.proveedor_pago}</td>
-                  <td className="px-5 py-3">{ESTADO_LABEL[v.estado] ?? v.estado}</td>
-                  <td className="px-5 py-3 text-[var(--tinta-suave)]">
+                  <td className="whitespace-nowrap px-5 py-3">{ESTADO_LABEL[v.estado] ?? v.estado}</td>
+                  <td className="whitespace-nowrap px-5 py-3 text-[var(--tinta-suave)]">
                     {new Date(v.fecha).toLocaleDateString("es-CL")}
                   </td>
                 </tr>
