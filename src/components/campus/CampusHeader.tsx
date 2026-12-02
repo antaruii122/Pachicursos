@@ -7,7 +7,7 @@ import Link from "next/link";
 
 // Header del campus privado (diseño NUTFEM 2027, Pachi 2026-10-16): fila de
 // marca (logo a la izquierda, nombre y generación + avatar a la derecha) y
-// debajo las pestañas Inicio · Módulos · Mis programas.
+// debajo las pestañas Inicio · Mis programas.
 export async function CampusHeader() {
   const sesion = await getSesion();
   const user = sesion;
@@ -17,8 +17,10 @@ export async function CampusHeader() {
 
   const tabs: CampusTab[] = [
     { href: "/inicio", label: "Inicio" },
-    { href: "/modulos", label: "Módulos", activoEn: ["/cursos/"] },
-    { href: "/programas", label: "Mis programas" },
+    // Sin pestaña "Módulos" (pedido de Ricardo 2026-12-02): las clases y módulos
+    // se alcanzan desde Mis programas / Inicio, y esta pestaña queda activa
+    // mientras la alumna está dentro de un programa.
+    { href: "/programas", label: "Mis programas", activoEn: ["/cursos/", "/modulos"] },
   ];
 
   return (
